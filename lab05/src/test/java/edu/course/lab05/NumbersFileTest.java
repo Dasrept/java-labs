@@ -13,6 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+// Подготовительная часть: временный UTF-8-файл и проверка ошибки преобразования числа.
 class NumbersFileTest {
     @TempDir
     Path tempDir;

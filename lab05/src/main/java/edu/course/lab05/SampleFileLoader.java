@@ -9,10 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+// ГЛАВНАЯ ЧАСТЬ ЛАБОРАТОРНОЙ РАБОТЫ: читает файл, проверяет строки и собирает результат.
+// Ошибка всего источника выбрасывается, ошибки отдельных строк возвращаются списком.
 public final class SampleFileLoader {
     private static final List<String> HEADER = List.of("id", "label", "source", "featureCount", "status");
     private static final List<String> FIELDS = List.of("id", "label", "source", "featureCount", "status");
 
+    // Читает UTF-8, проверяет заголовок и продолжает обработку после ошибки отдельной строки.
     public LoadResult load(Path path) {
         Objects.requireNonNull(path, "path");
         List<DataSample> samples = new ArrayList<>();
@@ -41,6 +44,7 @@ public final class SampleFileLoader {
         return new LoadResult(samples, errors);
     }
 
+    // Заголовок относится ко всему файлу: если он неверен, обработку начинать нельзя.
     private static void validateHeader(String header) {
         if (header == null) {
             throw new DataLoadingException("File is empty; expected a header", new IllegalArgumentException("Missing header"));
@@ -55,6 +59,7 @@ public final class SampleFileLoader {
         }
     }
 
+    // Превращает одну строку в объект; некорректные поля помечаются именем поля.
     private static DataSample parseSample(String line) {
         List<String> values;
         try {
@@ -88,6 +93,7 @@ public final class SampleFileLoader {
         return new DataSample(id, label, source, featureCount, status);
     }
 
+    // Проверяет обязательные текстовые поля до создания DataSample.
     private static String requireText(String value, String field) {
         if (value.isBlank()) {
             throw new RowValidationException(field, "Field must not be blank");
@@ -95,7 +101,7 @@ public final class SampleFileLoader {
         return value;
     }
 
-    // Parses semicolon-separated fields and supports quoted semicolons and doubled quotes.
+    // Дополнительная часть: разбирает разделитель внутри кавычек и удвоенные кавычки без regex.
     private static List<String> parseFields(String line) {
         List<String> values = new ArrayList<>();
         StringBuilder field = new StringBuilder();
@@ -143,6 +149,7 @@ public final class SampleFileLoader {
         return values;
     }
 
+    // Внутреннее исключение переносит имя ошибочного поля к месту, где создаётся ValidationError.
     private static final class RowValidationException extends IllegalArgumentException {
         private final String field;
 

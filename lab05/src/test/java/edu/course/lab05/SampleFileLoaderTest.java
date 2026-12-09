@@ -15,6 +15,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+// Проверки загрузчика: корректные данные, граничные случаи и ошибки файла/строк.
 class SampleFileLoaderTest {
     @TempDir
     Path tempDir;

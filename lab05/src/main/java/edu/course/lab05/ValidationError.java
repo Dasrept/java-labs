@@ -1,5 +1,6 @@
 package edu.course.lab05;
 
+// Описывает ошибку одной строки: где она находится и что именно неверно.
 public final class ValidationError {
     private final int lineNumber;
     private final String field;

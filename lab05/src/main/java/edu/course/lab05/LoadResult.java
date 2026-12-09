@@ -2,6 +2,7 @@ package edu.course.lab05;
 
 import java.util.List;
 
+// Возвращает отдельно успешно прочитанные записи и ошибки отдельных строк.
 public final class LoadResult {
     private final List<DataSample> samples;
     private final List<ValidationError> errors;

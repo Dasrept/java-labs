@@ -2,6 +2,7 @@ package edu.course.lab05;
 
 import java.nio.file.Path;
 
+// Демонстрационная точка входа: загружает файл и показывает результат.
 public final class Main {
     private Main() { }
 

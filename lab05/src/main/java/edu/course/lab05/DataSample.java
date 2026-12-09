@@ -2,6 +2,7 @@ package edu.course.lab05;
 
 import java.util.Objects;
 
+// Модель одной корректной записи из набора данных для ИИ.
 public final class DataSample {
     private final String id;
     private final String label;
