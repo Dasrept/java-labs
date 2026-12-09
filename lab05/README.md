@@ -1,15 +1,27 @@
-# Лабораторная работа 5: Файлы, исключения и валидация
+# Лабораторная работа 5: файлы, исключения и валидация
 
 Условие: [`assignments/lab05-files-validation.md`](../assignments/lab05-files-validation.md).
 
-Из корня репозитория запустите:
+Из корня репозитория запустите тесты:
 
-```bash
-./mvnw -pl lab05 test
+```powershell
+.\mvnw.cmd -pl lab05 test
 ```
 
-Windows PowerShell: `.\\mvnw.cmd -pl lab05 test`.
+Основной код находится в `src/main/java/edu/course/lab05/`, тесты — в `src/test/java/edu/course/lab05/`.
 
-Основной код размещайте в `src/main/java/edu/course/lab05/`, тесты — в `src/test/java/edu/course/lab05/`. В начале каждого Java-файла укажите `package edu.course.lab05;`.
+## Демонстрация
 
-Модуль независим от остальных лабораторных. Если нужны модели из предыдущей работы, перенесите и при необходимости адаптируйте только нужные классы в этот модуль. Начальная успешная сборка не является выполнением задания: создайте реализацию и собственные тесты по условию.
+Из корня репозитория запустите:
+
+```powershell
+java -cp lab05/target/classes edu.course.lab05.Main
+```
+
+По умолчанию программа читает `lab05/samples.txt`. Другой файл можно передать первым аргументом:
+
+```powershell
+java -cp lab05/target/classes edu.course.lab05.Main путь/к/файлу.txt
+```
+
+Файл должен иметь заголовок `id;label;source;featureCount;status`. Допустимые статусы: `NEW`, `READY`. Ошибки отдельных строк выводятся отдельно, корректные записи продолжают загружаться.
