@@ -3,7 +3,9 @@ package edu.course.lab04;
 import java.util.HashMap;
 
 public final class Main {
+    // Демонстрирует равенство ключей, HashMap и обработку коллизий.
     public static void main(String[] args) {
+        // Одинаковый ISBN позволяет найти значение по другому объекту Book.
         Book firstBook = new Book("978-1", "Original title");
         Book equalBook = new Book("978-1", "Another title");
         HashMap<Book, String> shelf = new HashMap<>();
@@ -11,6 +13,7 @@ public final class Main {
         System.out.println("Equal book objects: " + firstBook.equals(equalBook));
         System.out.println("Lookup by equal ISBN: " + shelf.get(equalBook));
 
+        // Проверяем базовые операции стандартного реестра.
         SampleRegistry registry = new SampleRegistry();
         SampleId sampleId = new SampleId("birds", 1);
         DataSample sample = new DataSample("sparrow", new double[]{1.0, 2.0});
@@ -20,6 +23,7 @@ public final class Main {
         System.out.println("Registry size: " + registry.size());
         System.out.println("Sample label: " + registry.get(sampleId).getLabel());
 
+        // Проверяем, что цепочки сохраняют оба ключа при коллизии.
         ChainedHashTable table = new ChainedHashTable();
         SampleId collisionOne = new SampleId("Aa", 1);
         SampleId collisionTwo = new SampleId("BB", 1);
