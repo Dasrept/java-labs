@@ -12,10 +12,12 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 
+/** Проверяет порядок ответов, частичные ошибки и то, что пулом владеет вызывающий код. */
 class BatchProcessorTest {
     private final BatchProcessor<String, String> processor = new BatchProcessor<>();
 
     @Test
+    // Последовательная версия должна пережить ошибку элемента и продолжить обработку.
     void sequentialProcessingKeepsOrderCapturesFailuresAndDoesNotChangeInput() {
         List<String> inputs = new ArrayList<>(List.of("one", "bad", "three"));
         List<String> original = new ArrayList<>(inputs);
@@ -36,6 +38,7 @@ class BatchProcessorTest {
     }
 
     @Test
+    // Сигнал между задачами задаёт завершение второй раньше первой без искусственной задержки.
     void concurrentResultsKeepInputOrderEvenWhenLaterTaskFinishesFirst() throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         CountDownLatch laterTaskFinished = new CountDownLatch(1);
@@ -60,6 +63,7 @@ class BatchProcessorTest {
     }
 
     @Test
+    // Ошибка сохраняется на позиции своего входа, а executor остаётся открытым.
     void concurrentFailureDoesNotRemoveOtherResultsAndProcessorKeepsExecutorOwnership() {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         List<String> inputs = new ArrayList<>(List.of("first", "bad", "last"));
@@ -89,6 +93,7 @@ class BatchProcessorTest {
     }
 
     @Test
+    // Пустой вход не создаёт задач и не заставляет BatchProcessor закрывать пул.
     void emptyInputReturnsNoResults() throws InterruptedException {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {

@@ -9,10 +9,12 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** Проверяет результат каждой stream-операции и сохранность исходного списка. */
 class DataAnalyticsTest {
     private final DataAnalytics analytics = new DataAnalytics();
 
     @Test
+    // Пустой вход проверяет, что операции корректно возвращают пустые результаты.
     void handlesEmptyInputAndMissingMaximum() {
         assertTrue(analytics.filterByStatus(List.of(), SampleStatus.READY).isEmpty());
         assertTrue(analytics.sortedNormalizedLabels(List.of()).isEmpty());
@@ -22,6 +24,7 @@ class DataAnalyticsTest {
     }
 
     @Test
+    // Несколько записей проверяют фильтрацию, группировку, максимум и оба ключа сортировки.
     void filtersGroupsNormalizesFindsMaximumAndSortsByTwoKeysWithoutChangingInput() {
         DataSample birdA = sample("camera-b", " Bird ", SampleStatus.READY, 2);
         DataSample birdB = sample("camera-a", "bird", SampleStatus.NEW, 3);
@@ -40,6 +43,7 @@ class DataAnalyticsTest {
     }
 
     @Test
+    // Отдельно проверяем максимум для одного элемента и отсутствие максимума для пустого списка.
     void returnsOptionalMaximumForSingleElement() {
         DataSample only = sample("one", "label", SampleStatus.NEW, 1);
         assertTrue(analytics.sampleWithMostFeatures(List.of(only)).isPresent());

@@ -1,14 +1,15 @@
 package edu.course.lab07;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** Проверяет подготовительный конвейер и отсутствие изменения исходной коллекции. */
 class PreparationStreamTest {
     @Test
+    // Фильтруем пустую строку, меняем регистр и сортируем по длине, затем по алфавиту.
     void createsSortedUppercaseResultWithoutChangingInput() {
         List<String> words = new ArrayList<>(List.of("java", "", "git", "maven", "api"));
         List<String> original = new ArrayList<>(words);

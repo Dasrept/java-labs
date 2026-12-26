@@ -7,6 +7,7 @@ public final class Main {
     private Main() { }
 
     public static void main(String[] args) {
+        // Готовим несколько объектов с разными статусами, источниками и метками.
         List<DataSample> samples = List.of(
                 new DataSample("camera-a", "Bird", SampleStatus.READY,
                         new double[]{0.2, 0.8}),
@@ -15,6 +16,7 @@ public final class Main {
                 new DataSample("sensor-c", "Tree", SampleStatus.READY,
                         new double[]{0.4}));
 
+        // Вызываем независимые аналитические операции и показываем их результаты.
         DataAnalytics analytics = new DataAnalytics();
         System.out.println("Ready samples: "
                 + analytics.filterByStatus(samples, SampleStatus.READY).size());

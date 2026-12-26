@@ -10,8 +10,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
 
+/** Проверяет подготовительное упражнение с тремя Callable и двумя рабочими потоками. */
 class PreparationConcurrencyTest {
     @Test
+    // Будущие результаты читаются в порядке отправки, а пул закрывает создавший его тест.
     void runsThreeCallablesAndCollectsFuturesInSubmissionOrder() throws Exception {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {

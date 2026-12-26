@@ -1,4 +1,4 @@
 package edu.course.lab08;
 
-/** Сумма и среднее числовых признаков одного наблюдения. */
+/** Неизменяемая пара агрегатов: сумма и среднее признаков одного наблюдения. */
 public record FeatureSummary(double sum, double average) { }
